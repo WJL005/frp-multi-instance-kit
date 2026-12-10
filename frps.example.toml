@@ -1,0 +1,14 @@
+# FRP server - pure token, NO TLS section.
+# Self-signed TLS + tls.force is a known cause of frpc EOF/session shutdown.
+bindPort = 920
+
+auth.method = "token"
+auth.token = "<SET_ME>"
+
+webServer.addr = "127.0.0.1"
+webServer.port = 955
+webServer.user = "<SET_ME>"
+webServer.password = "<SET_ME>"
+
+# Intentionally absent:
+# transport.tls.force / certFile / keyFile / trustedCaFile

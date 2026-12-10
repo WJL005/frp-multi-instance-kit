@@ -1,0 +1,18 @@
+services:
+  frps-a:
+    image: fatedier/frps:v0.67.0
+    container_name: frps-a
+    restart: unless-stopped
+    network_mode: host
+    command: ["-c", "/etc/frp/frps.toml"]
+    volumes:
+      - ./frps-a.toml:/etc/frp/frps.toml:ro
+
+  frps-b:
+    image: fatedier/frps:v0.67.0
+    container_name: frps-b
+    restart: unless-stopped
+    network_mode: host
+    command: ["-c", "/etc/frp/frps.toml"]
+    volumes:
+      - ./frps-b.toml:/etc/frp/frps.toml:ro

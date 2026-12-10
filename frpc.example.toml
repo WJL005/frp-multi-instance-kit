@@ -1,0 +1,16 @@
+# FRP client - pure token, NO tls.enable.
+serverAddr = "vpn-a.example.com"
+serverPort = 920
+
+auth.method = "token"
+auth.token = "<SET_ME>"
+
+[[proxies]]
+name = "app-a"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3389
+remotePort = 921
+
+# Intentionally absent:
+# transport.tls.enable = true
